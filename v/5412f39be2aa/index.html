@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Özel sayfa</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px system-ui,sans-serif;background:#E4E6E6;color:#222}p{padding:24px;max-width:34em;text-align:center}</style></head><body><p id="m">Yükleniyor…</p><script>
+(async()=>{const m=document.getElementById('m'),h=location.hash.slice(1);if(!h){m.textContent='Bu sayfa özeldir. Açmak için size gönderilen bağlantının tamamını kullanın.';return}
+let html;try{const k=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);const r=await fetch('data.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))}catch(e){m.textContent='Sayfa açılamadı. Bağlantı eksik kopyalanmış olabilir; tamamını kopyalayıp yeniden deneyin.';return}
+document.open();document.write(html);document.close()})();
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
